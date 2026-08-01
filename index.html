@@ -1,0 +1,403 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แมวเปา — ลงชื่อเข้าวอ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thai+2:wght@500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#FBF6EC; --bg-2:#F4EADA;
+  --card:#FFFFFF; --line:#EEE4D3; --line-2:#E6DAC5;
+  --ink:#2F2A22; --ink-2:#6E6456; --muted:#A69C8C;
+  --accent:#F0904A; --accent-2:#E2762F; --accent-ink:#5C3410; --accent-soft:#FCEBDD;
+  --good:#33A45E; --good-soft:#E4F5EA; --bad:#E2605F; --bad-soft:#FCE7E6;
+  --bun:#F8EDD7; --cat:#F0A860; --radius:20px;
+  --sh:36,26,12;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1A1713; --bg-2:#221E18; --card:#26221B; --line:#342E25; --line-2:#3E3629;
+    --ink:#F4ECDE; --ink-2:#BCB1A0; --muted:#8B8171; --accent-soft:#3A2A1B;
+    --good:#4FBE75; --good-soft:#1E3326; --bad:#F07A79; --bad-soft:#3A2020;
+    --bun:#F2E4C9; --sh:0,0,0;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(680px 380px at 84% -60px,rgba(240,144,74,.14),transparent 62%),
+    radial-gradient(560px 360px at 6% 4%,rgba(240,168,96,.12),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));
+  background-attachment:fixed;min-height:100vh;color:var(--ink);
+  font-family:'IBM Plex Sans Thai',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;
+}
+.app{max-width:600px;margin:0 auto;padding:26px 18px 90px}
+::selection{background:rgba(240,144,74,.28)}
+
+/* header */
+.top{display:flex;align-items:flex-start;gap:16px}
+.brand{flex:1;min-width:0}
+.kick{font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin:0 0 2px}
+h1{font-family:'Baloo Thai 2',sans-serif;font-weight:800;font-size:clamp(32px,8vw,46px);line-height:1;margin:0;color:var(--ink)}
+.tagline{color:var(--ink-2);font-size:14px;margin:6px 0 0}
+.leader-btn{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line-2);color:var(--ink-2);
+  font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:13px;padding:8px 13px;border-radius:99px;cursor:pointer;transition:.15s;box-shadow:0 6px 14px -10px rgba(var(--sh),.7)}
+.leader-btn:hover{border-color:var(--accent);color:var(--accent-2)}
+body.leader .leader-btn{background:var(--accent);border-color:transparent;color:#fff}
+
+/* cat-bao mascot */
+.cat{position:relative;width:74px;height:66px;flex:none;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.cat{animation:none}}
+.cat .ear{position:absolute;top:2px;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:24px solid var(--cat);z-index:1}
+.cat .ear.l{left:5px;transform:rotate(-15deg)}.cat .ear.r{right:5px;transform:rotate(15deg)}
+.cat .ein{position:absolute;top:10px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:11px solid #F4B9C0;z-index:2}
+.cat .ein.l{left:13px;transform:rotate(-15deg)}.cat .ein.r{right:13px;transform:rotate(15deg)}
+.cat .face{position:absolute;bottom:0;left:2px;right:2px;height:54px;background:var(--bun);border-radius:48% 48% 47% 47%;z-index:3;
+  box-shadow:inset -4px -7px 12px rgba(150,110,60,.18),inset 4px 5px 10px rgba(255,255,255,.5),0 7px 14px -7px rgba(120,80,30,.4)}
+.cat .eye{position:absolute;top:20px;width:7px;height:11px;border-radius:50%;background:#3C2E26;z-index:4}
+.cat .eye.l{left:21px}.cat .eye.r{right:21px}
+.cat .eye::after{content:"";position:absolute;top:2px;left:1.5px;width:2.5px;height:2.5px;border-radius:50%;background:#fff}
+.cat .nose{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #E58AA0;z-index:4}
+.cat .cheek{position:absolute;top:31px;width:9px;height:6px;border-radius:50%;background:rgba(240,150,110,.45);z-index:4}
+.cat .cheek.l{left:9px}.cat .cheek.r{right:9px}
+.cat .wh{position:absolute;height:1.6px;width:15px;background:rgba(150,110,70,.45);border-radius:2px;z-index:3}
+.cat .wh.a{left:-8px;top:40px;transform:rotate(7deg)}.cat .wh.b{left:-9px;top:45px;transform:rotate(-6deg)}
+.cat .wh.c{right:-8px;top:40px;transform:rotate(-7deg)}.cat .wh.d{right:-9px;top:45px;transform:rotate(6deg)}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:22px;box-shadow:0 18px 40px -26px rgba(var(--sh),.6)}
+.card > h2{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:19px;margin:0 0 4px;color:var(--ink)}
+.card .cap{color:var(--muted);font-size:13px;margin:0 0 16px}
+.field{margin-bottom:15px}
+.field:last-of-type{margin-bottom:0}
+.field label{display:block;font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:13.5px;color:var(--ink-2);margin-bottom:7px}
+.field label .opt{color:var(--muted);font-weight:500;font-size:12px}
+input,select{width:100%;background:var(--bg);border:1.5px solid var(--line-2);color:var(--ink);font-family:'IBM Plex Sans Thai',sans-serif;font-size:15.5px;padding:13px 14px;border-radius:13px;transition:.15s}
+input::placeholder{color:var(--muted)}
+select{appearance:none;cursor:pointer;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A69C8C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg2 button{border:1.5px solid var(--line-2);background:var(--bg);color:var(--ink-2);cursor:pointer;font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:15.5px;padding:13px;border-radius:13px;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg2 button .dot{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.4}
+.seg2 button:hover{border-color:var(--accent)}
+.seg2 button.on[data-v="yes"]{background:var(--good);border-color:transparent;color:#fff}
+.seg2 button.on[data-v="no"]{background:var(--bad);border-color:transparent;color:#fff}
+.seg2 button.on .dot{opacity:1;background:#fff}
+.submit{width:100%;margin-top:20px;border:0;border-radius:14px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#F79E58,#E2762F);font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:18px;padding:15px;box-shadow:0 14px 26px -12px rgba(226,118,47,.85),inset 0 2px 0 rgba(255,255,255,.3);transition:.12s}
+.submit:hover{filter:brightness(1.05);transform:translateY(-1px)}.submit:active{transform:translateY(1px)}
+.submit:disabled{opacity:.55;cursor:not-allowed}
+
+/* roster */
+.roster-head{display:flex;align-items:baseline;gap:9px;margin:28px 4px 12px}
+.roster-head h2{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:20px;margin:0}
+.roster-head .n{color:var(--muted);font-size:14px}
+.lead-stats{display:none;gap:8px;flex-wrap:wrap;margin:0 2px 14px}
+body.leader .lead-stats{display:flex}
+.lead-stats .s{font-family:'Baloo Thai 2',sans-serif;font-size:13px;font-weight:600;padding:6px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.lead-stats .s b{color:var(--accent-2)}
+.lead-stats .s.g b{color:var(--good)}.lead-stats .s.r b{color:var(--bad)}
+.list{display:flex;flex-direction:column;gap:10px}
+.entry{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:13px;box-shadow:0 10px 24px -20px rgba(var(--sh),.7);animation:pop .3s cubic-bezier(.34,1.5,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.entry.here{border-color:var(--good);background:linear-gradient(180deg,var(--good-soft),var(--card))}
+.e-no{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:14px;color:var(--muted);width:22px;text-align:center;flex:none;font-variant-numeric:tabular-nums}
+.e-body{flex:1;min-width:0}
+.e-name{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:16.5px;color:var(--ink);line-height:1.25;overflow-wrap:anywhere}
+.e-name .job{font-weight:600;font-size:13px;color:var(--accent-2);margin-left:7px}
+.e-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px}
+.dc{display:inline-flex;align-items:center;gap:6px;font-family:'Baloo Thai 2',sans-serif;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px}
+.dc i{width:6px;height:6px;border-radius:50%}
+.dc.yes{color:var(--good);background:var(--good-soft)}.dc.yes i{background:var(--good)}
+.dc.no{color:var(--bad);background:var(--bad-soft)}.dc.no i{background:var(--bad)}
+.reason{color:var(--ink-2);font-size:13px}
+.reason::before{content:"“"}.reason::after{content:"”"}
+.tag-here{display:inline-flex;align-items:center;gap:5px;font-family:'Baloo Thai 2',sans-serif;font-size:12px;font-weight:700;color:var(--good);background:var(--good-soft);padding:3px 10px;border-radius:99px}
+.e-admin{display:none;align-items:center;gap:10px;flex:none}
+body.leader .e-admin{display:flex}
+body.leader .entry .tag-here{display:none}
+.switch{position:relative;display:inline-block;width:50px;height:28px;flex:none;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.slider{position:absolute;inset:0;background:var(--line-2);border-radius:99px;transition:.2s}
+.slider::before{content:"";position:absolute;height:22px;width:22px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s cubic-bezier(.34,1.6,.5,1);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.switch input:checked + .slider{background:var(--good)}
+.switch input:checked + .slider::before{transform:translateX(22px)}
+.switch input:focus-visible + .slider{outline:3px solid var(--accent);outline-offset:2px}
+.del{border:0;background:none;color:var(--muted);cursor:pointer;padding:5px;border-radius:9px;display:grid;place-items:center;transition:.15s}
+.del svg{width:17px;height:17px}
+.del:hover{color:var(--bad);background:var(--bad-soft)}
+.empty{text-align:center;color:var(--muted);font-size:15px;padding:30px 16px;background:var(--card);border:1px dashed var(--line-2);border-radius:16px}
+.empty b{display:block;font-family:'Baloo Thai 2',sans-serif;color:var(--ink-2);font-size:16px;margin-bottom:3px}
+.admin-bar{display:none;gap:9px;align-items:center;margin-top:18px;flex-wrap:wrap}
+body.leader .admin-bar{display:flex}
+.ghost{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line-2);color:var(--ink-2);font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:13px;padding:9px 14px;border-radius:11px;cursor:pointer;transition:.15s}
+.ghost svg{width:15px;height:15px}
+.ghost:hover{border-color:var(--accent);color:var(--accent-2)}
+.status{font-size:12.5px;color:var(--muted);margin-left:auto}
+.member-note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:20px}
+body.leader .member-note{display:none}
+.localnote{margin-top:16px;padding:11px 14px;border-radius:12px;font-size:12.5px;text-align:center;color:var(--bad);background:var(--bad-soft);border:1px solid rgba(226,96,95,.35)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;max-width:90vw;
+  background:#2A2620;color:#F6EEDF;font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:13.5px;
+  padding:11px 18px;border-radius:99px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);text-align:center}
+.toast.err{background:#B23B39;color:#fff}
+.toast[hidden]{display:none}
+</style>
+
+<div class="app">
+
+  <div class="top">
+    <div class="cat" aria-hidden="true">
+      <span class="ear l"></span><span class="ear r"></span>
+      <span class="ein l"></span><span class="ein r"></span>
+      <span class="wh a"></span><span class="wh b"></span><span class="wh c"></span><span class="wh d"></span>
+      <span class="face">
+        <span class="eye l"></span><span class="eye r"></span>
+        <span class="cheek l"></span><span class="cheek r"></span>
+        <span class="nose"></span>
+      </span>
+    </div>
+    <div class="brand">
+      <p class="kick">War of Emperium</p>
+      <h1>แมวเปา</h1>
+      <p class="tagline">ลงชื่อเข้าวอ — พิมพ์ชื่อ เลือกสาย แล้วบอกว่าเข้า Discord ได้ไหม</p>
+    </div>
+    <button class="leader-btn" id="leader"><span id="leader-ic">🔑</span><span id="leader-tx">หัวกิล</span></button>
+  </div>
+
+  <section class="card">
+    <h2>ลงชื่อของคุณ</h2>
+    <p class="cap">กรอกให้ครบแล้วกดลงชื่อ — ทุกคนเห็นรายชื่อชุดเดียวกัน</p>
+
+    <div class="field">
+      <label for="f-name">ชื่อในเกม</label>
+      <input id="f-name" maxlength="30" placeholder="ชื่อตัวละครของคุณ" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="f-job">สาย</label>
+      <select id="f-job"></select>
+    </div>
+
+    <div class="field">
+      <label>เข้า Discord วอกิลได้ไหม</label>
+      <div class="seg2" id="f-dc" data-val="yes">
+        <button type="button" data-v="yes" class="on"><span class="dot"></span>เข้าได้</button>
+        <button type="button" data-v="no"><span class="dot"></span>เข้าไม่ได้</button>
+      </div>
+    </div>
+
+    <div class="field" id="reason-field" hidden>
+      <label for="f-reason">เพราะอะไรถึงเข้าไม่ได้?</label>
+      <input id="f-reason" maxlength="80" placeholder="เช่น ติดงาน / เน็ตพัง / มาสายครึ่งชม." autocomplete="off">
+    </div>
+
+    <button class="submit" id="add">ลงชื่อเข้าวอ</button>
+  </section>
+
+  <div class="roster-head">
+    <h2>รายชื่อ</h2>
+    <span class="n" id="rn">0 คน</span>
+  </div>
+  <div class="lead-stats" id="stats"></div>
+  <div class="list" id="rows"></div>
+
+  <div class="admin-bar">
+    <button class="ghost" id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>ซิงก์</button>
+    <button class="ghost" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>คัดรายชื่อ</button>
+    <button class="ghost" id="wipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>ล้างทั้งหมด</button>
+    <span class="status" id="status"></span>
+  </div>
+  <p class="member-note">การเช็คชื่อ / จัดการรายชื่อ ทำได้เฉพาะหัวกิล</p>
+  <p class="localnote" id="localnote" hidden>⚠️ โหมดทดลอง: ยังไม่ได้ใส่ Firebase config — รายชื่อเก็บแค่ในเครื่องนี้ ยังไม่แชร์กับคนอื่น</p>
+
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module">
+const g = id => document.getElementById(id);
+const JOBS = ['Knight','Wizard','Hunter','Priest','Assassin','Rebel'];
+const JCOLOR = {Knight:'#E2605F',Wizard:'#7C6BE0',Hunter:'#33A45E',Priest:'#E09A2E',Assassin:'#3E86D8',Rebel:'#EE7C3A'};
+const dcLabel = v => v==='yes' ? 'เข้าได้' : v==='no' ? 'เข้าไม่ได้' : 'ไม่แน่ใจ';
+const dcCls   = v => v==='no' ? 'no' : 'yes';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;
+const say = (m, err=false) => {
+  g('status').textContent = m;
+  const t = g('toast'); t.textContent = m; t.classList.toggle('err', !!err); t.hidden = false;
+  clearTimeout(toastT);
+  if(!err) toastT = setTimeout(() => { t.hidden = true; }, 4000);
+};
+const isLeader = () => localStorage.getItem('catbao_leader') === '1';
+
+let people = [];
+
+JOBS.forEach(j => g('f-job').add(new Option(j, j)));
+
+g('f-dc').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  g('f-dc').dataset.val = b.dataset.v;
+  g('f-dc').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  const no = b.dataset.v === 'no';
+  g('reason-field').hidden = !no;
+  if(no) g('f-reason').focus(); else g('f-reason').value = '';
+});
+
+/* =========================================================
+   วาง FIREBASE CONFIG ตรงนี้ (จากขั้นตอนที่ผมส่งให้)
+   คัดลอกทั้งบล็อกจากหน้า Firebase มาแทนที่ด้านล่างได้เลย
+   ========================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBjaOmbADV5LtV3t6L1xjgmYM3w-FplKeg",
+  authDomain: "catbao-woe.firebaseapp.com",
+  projectId: "catbao-woe",
+  storageBucket: "catbao-woe.firebasestorage.app",
+  messagingSenderId: "394099579042",
+  appId: "1:394099579042:web:0f034a1e51b06abd245ffb"
+};
+
+const useFirebase = !!FIREBASE_CONFIG.projectId;
+g('localnote').hidden = useFirebase;
+
+/* ---------- data layer ---------- */
+let db;
+if(useFirebase){
+  const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  const { getFirestore, collection, doc, onSnapshot, addDoc, updateDoc, deleteDoc, getDocs, getDoc, setDoc, writeBatch, query, orderBy }
+    = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+  const app = initializeApp(FIREBASE_CONFIG);
+  const fdb = getFirestore(app);
+  const col = collection(fdb, 'catbao_signups');
+  const cfg = doc(fdb, 'catbao_meta', 'config');
+  db = {
+    subscribe(cb){ onSnapshot(query(col, orderBy('ts')),
+      s => cb(s.docs.map(d => ({ id:d.id, ...d.data() }))),
+      err => say('เชื่อมต่อฐานข้อมูลมีปัญหา: ' + (err.code||err.message))); },
+    add(p){ return addDoc(col, { ...p, ts: Date.now() }); },
+    update(id, patch){ return updateDoc(doc(fdb,'catbao_signups',id), patch); },
+    remove(id){ return deleteDoc(doc(fdb,'catbao_signups',id)); },
+    async clear(){ const s = await getDocs(col); const b = writeBatch(fdb); s.forEach(d => b.delete(d.ref)); return b.commit(); },
+    async getPin(){ const s = await getDoc(cfg); return s.exists() ? (s.data().pin||'') : ''; },
+    setPin(pin){ return setDoc(cfg, { pin }, { merge:true }); }
+  };
+} else {
+  const KEY = 'catbao_woe_v1';
+  const read = () => { try{ return JSON.parse(localStorage.getItem(KEY)) || {people:[],pin:''}; }catch(e){ return {people:[],pin:''}; } };
+  let subs = [];
+  const emit = () => { const p = read().people||[]; subs.forEach(cb => cb(p)); };
+  const write = d => { localStorage.setItem(KEY, JSON.stringify(d)); emit(); };
+  addEventListener('storage', e => { if(e.key === KEY) emit(); });
+  db = {
+    subscribe(cb){ subs.push(cb); cb(read().people||[]); },
+    add(p){ const d = read(); (d.people=d.people||[]).push({ id: Date.now()+'-'+Math.random().toString(36).slice(2,7), ...p }); write(d); },
+    update(id, patch){ const d = read(); const x = (d.people||[]).find(p => p.id===id); if(x) Object.assign(x, patch); write(d); },
+    remove(id){ const d = read(); d.people = (d.people||[]).filter(p => p.id!==id); write(d); },
+    clear(){ const d = read(); d.people = []; write(d); },
+    getPin(){ return read().pin||''; },
+    setPin(pin){ const d = read(); d.pin = pin; write(d); }
+  };
+}
+
+/* ---------- render ---------- */
+function render(){
+  const list = people;
+  g('rn').textContent = list.length + ' คน';
+  const here = list.filter(p=>p.here).length;
+  const yes  = list.filter(p=>p.dc==='yes').length;
+  const no   = list.filter(p=>p.dc!=='yes').length;
+  g('stats').innerHTML =
+    '<span class="s">มาแล้ว <b>'+here+'/'+list.length+'</b></span>'+
+    '<span class="s g">Discord เข้าได้ <b>'+yes+'</b></span>'+
+    '<span class="s r">เข้าไม่ได้ <b>'+no+'</b></span>';
+
+  const rows = g('rows');
+  if(!list.length){ rows.innerHTML = '<div class="empty"><b>ยังไม่มีใครลงชื่อ</b>เป็นคนแรกของกิลแมวเปาเลย!</div>'; return; }
+  rows.innerHTML = list.map((p,i) => {
+    const col = JCOLOR[p.job] || 'var(--accent-2)';
+    const reason = p.reason ? '<span class="reason">'+esc(p.reason)+'</span>' : '';
+    const hereTag = p.here ? '<span class="tag-here">✓ มาแล้ว</span>' : '';
+    const admin =
+      '<div class="e-admin"><label class="switch"><input type="checkbox" data-id="'+p.id+'"'+(p.here?' checked':'')+' aria-label="เช็คชื่อ '+esc(p.name)+'"><span class="slider"></span></label>'+
+      '<button class="del" data-id="'+p.id+'" aria-label="ลบ '+esc(p.name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>';
+    return '<div class="entry'+(p.here?' here':'')+'">'+
+      '<span class="e-no">'+(i+1)+'</span>'+
+      '<div class="e-body"><div class="e-name">'+esc(p.name)+'<span class="job" style="color:'+col+'">'+esc(p.job)+'</span></div>'+
+      '<div class="e-sub"><span class="dc '+dcCls(p.dc)+'"><i></i>'+dcLabel(p.dc)+'</span>'+reason+hereTag+'</div></div>'+
+      admin+'</div>';
+  }).join('');
+}
+
+/* ---------- sign up (everyone) ---------- */
+g('add').onclick = async () => {
+  const name = g('f-name').value.trim();
+  if(!name){ say('ใส่ชื่อในเกมก่อนนะ'); g('f-name').focus(); return; }
+  g('add').disabled = true;
+  try{
+    await db.add({ name, job:g('f-job').value, dc:g('f-dc').dataset.val, reason:g('f-reason').value.trim(), here:false });
+    g('f-name').value = ''; g('f-reason').value = '';
+    say('ลงชื่อเรียบร้อย 🐱');
+  }catch(e){ console.error(e); say('บันทึกไม่สำเร็จ: ' + (e.code||e.message), true); }
+  g('add').disabled = false; g('f-name').focus();
+};
+g('f-name').addEventListener('keydown', e => { if(e.key==='Enter'){ if(g('reason-field').hidden) g('add').click(); else g('f-reason').focus(); } });
+g('f-reason').addEventListener('keydown', e => { if(e.key==='Enter') g('add').click(); });
+
+/* ---------- leader-only ---------- */
+g('rows').onchange = async e => {
+  if(!isLeader()) return;
+  const c = e.target.closest('input[type=checkbox]'); if(!c) return;
+  try{ await db.update(c.dataset.id, { here: c.checked }); }catch(err){ say('อัปเดตไม่สำเร็จ'); }
+};
+g('rows').onclick = async e => {
+  if(!isLeader()) return;
+  const b = e.target.closest('.del'); if(!b) return;
+  const p = people.find(x => x.id === b.dataset.id);
+  if(!p || !confirm('ลบชื่อ ' + p.name + ' ออกจากรายชื่อ?')) return;
+  try{ await db.remove(b.dataset.id); }catch(err){ say('ลบไม่สำเร็จ'); }
+};
+g('refresh').onclick = () => { render(); say(useFirebase ? 'ซิงก์ real-time อัตโนมัติอยู่แล้ว ✓' : 'รายชื่อล่าสุดแล้ว'); };
+g('wipe').onclick = async () => {
+  if(!confirm('ล้างรายชื่อทั้งหมด? ทุกคนจะเห็นรายชื่อว่าง')) return;
+  try{ await db.clear(); say('ล้างรายชื่อแล้ว'); }catch(e){ say('ล้างไม่สำเร็จ'); }
+};
+g('copy').onclick = async () => {
+  let out = 'กิลแมวเปา — ลงชื่อเข้าวอ\nรวม ' + people.length + ' คน\n\n';
+  people.forEach((p,i) => { out += (i+1)+'. '+p.name+' ['+p.job+'] · DC:'+dcLabel(p.dc)+(p.reason?' ('+p.reason+')':'')+(p.here?' · มาแล้ว':'')+'\n'; });
+  try{ await navigator.clipboard.writeText(out); say('คัดลอกรายชื่อแล้ว วางในแชทได้เลย'); }
+  catch(e){ say('คัดลอกไม่ได้ ลองเลือกข้อความเองนะ'); }
+};
+
+/* ---------- leader login ---------- */
+function paintLeader(){
+  document.body.classList.toggle('leader', isLeader());
+  g('leader-ic').textContent = isLeader() ? '👑' : '🔑';
+  g('leader-tx').textContent = isLeader() ? 'หัวกิล (เปิดอยู่)' : 'หัวกิล';
+  render();
+}
+g('leader').onclick = async () => {
+  if(isLeader()){
+    if(confirm('ออกจากโหมดหัวกิล?')){ localStorage.removeItem('catbao_leader'); paintLeader(); say('ออกจากโหมดหัวกิลแล้ว'); }
+    return;
+  }
+  let pin = '';
+  try{ pin = await db.getPin(); }catch(e){}
+  if(!pin){
+    const np = prompt('ตั้งรหัสหัวกิล (ครั้งแรก)\nรหัสนี้ใช้ปลดล็อกการเช็คชื่อ/จัดการรายชื่อ');
+    if(np === null) return;
+    const v = np.trim(); if(!v){ alert('รหัสว่างไม่ได้'); return; }
+    try{ await db.setPin(v); }catch(e){ alert('บันทึกรหัสไม่สำเร็จ'); return; }
+    localStorage.setItem('catbao_leader','1'); paintLeader(); say('ตั้งรหัสหัวกิลแล้ว 👑');
+  } else {
+    const p = prompt('ใส่รหัสหัวกิลเพื่อจัดการรายชื่อ');
+    if(p === null) return;
+    if(p.trim() === pin){ localStorage.setItem('catbao_leader','1'); paintLeader(); say('เข้าโหมดหัวกิลแล้ว 👑'); }
+    else alert('รหัสไม่ถูกต้อง');
+  }
+};
+
+/* ---------- start ---------- */
+db.subscribe(list => { people = list; render(); });
+paintLeader();
+</script>
