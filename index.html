@@ -501,6 +501,7 @@ if(useFirebase){
 let filter = 'all';  // all | here | yes | no
 let view = 'list';   // list | class (หัวกิลเท่านั้น)
 const fmt = n => Number(n||0).toLocaleString('en-US');
+const byPower = (a,b) => (b.power||0) - (a.power||0);  // พลังมาก -> น้อย
 const CHK = '<span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
 const FLABEL = {all:'ทั้งหมด', here:'มาแล้ว', yes:'Discord เข้าได้', no:'Discord เข้าไม่ได้'};
 function passFilter(p){
@@ -522,7 +523,7 @@ function renderByClass(){
   let html = '';
   // ---- คนเข้า Discord ได้ = แยกตามสาย (เช็คชื่อได้) ----
   JOBS.forEach(job => {
-    const mem = people.filter(p => p.job === job && p.dc === 'yes');
+    const mem = people.filter(p => p.job === job && p.dc === 'yes').sort(byPower);
     if(!mem.length) return;
     const col = JCOLOR[job];
     const total = mem.reduce((s,p)=>s+(p.power||0), 0);
@@ -549,7 +550,7 @@ function renderByClass(){
     '</div>';
   });
   // ---- คนเข้า Discord ไม่ได้ = ช่องแยก โชว์เหตุผล ไม่มีเช็คชื่อ ----
-  const cant = people.filter(p => p.dc !== 'yes');
+  const cant = people.filter(p => p.dc !== 'yes').sort(byPower);
   if(cant.length){
     const rows = cant.map(p =>
       '<div class="cj-row">'+avatar(p)+
@@ -606,8 +607,8 @@ function render(){
       '<div class="e-sub">'+jchip(p.job)+dc+pw+reason+hereTag+'</div></div>'+
       '</div>';
   };
-  const yesList = list.filter(p => p.dc==='yes');
-  const noList  = list.filter(p => p.dc!=='yes');
+  const yesList = list.filter(p => p.dc==='yes').sort(byPower);
+  const noList  = list.filter(p => p.dc!=='yes').sort(byPower);
   const section = (cls,label,arr,emptyMsg) =>
     '<div class="rsec"><div class="rsec-h '+cls+'"><span class="rdot"></span>'+label+' <b>'+arr.length+'</b> คน</div>'+
     (arr.length ? arr.map((p,i)=>entryHTML(p,i,false)).join('') : '<div class="rsec-empty">'+emptyMsg+'</div>')+'</div>';
