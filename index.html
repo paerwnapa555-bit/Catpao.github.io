@@ -35,16 +35,36 @@ body{
 .app{max-width:600px;margin:0 auto;padding:26px 18px 90px}
 ::selection{background:rgba(240,144,74,.28)}
 
-/* header */
-.top{display:flex;align-items:flex-start;gap:16px}
-.brand{flex:1;min-width:0}
-.kick{font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin:0 0 2px}
-h1{font-family:'Baloo Thai 2',sans-serif;font-weight:800;font-size:clamp(32px,8vw,46px);line-height:1;margin:0;color:var(--ink)}
-.tagline{color:var(--ink-2);font-size:14px;margin:6px 0 0}
-.leader-btn{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line-2);color:var(--ink-2);
-  font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:13px;padding:8px 13px;border-radius:99px;cursor:pointer;transition:.15s;box-shadow:0 6px 14px -10px rgba(var(--sh),.7)}
+/* two-column layout on desktop */
+.layout{display:grid;grid-template-columns:1fr;gap:22px;margin-top:22px}
+.col-left>.card{margin-top:0}
+.col-right>.roster-head{margin-top:0}
+@media(min-width:860px){
+  .app{max-width:1080px}
+  .layout{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:26px;align-items:start}
+  .col-left{position:sticky;top:22px}
+}
+
+/* floating leader button (top-right) */
+.leader-btn{position:fixed;top:14px;right:14px;z-index:40;display:inline-flex;align-items:center;gap:6px;
+  background:var(--card);border:1.5px solid var(--line-2);color:var(--ink-2);
+  font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:13px;padding:8px 15px;border-radius:99px;cursor:pointer;transition:.15s;
+  box-shadow:0 8px 20px -10px rgba(var(--sh),.8)}
 .leader-btn:hover{border-color:var(--accent);color:var(--accent-2)}
 body.leader .leader-btn{background:var(--accent);border-color:transparent;color:#fff}
+
+/* hero (website style) */
+.hero{text-align:center;padding:20px 0 8px}
+.hero .cat{margin:0 auto 16px}
+.kick{font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2);margin:0 0 5px}
+h1{font-family:'Baloo Thai 2',sans-serif;font-weight:800;font-size:clamp(30px,7vw,50px);line-height:1.04;margin:0;letter-spacing:-.015em;text-wrap:balance;
+  background:linear-gradient(180deg,#F7A85C,#E2762F 68%,#C85E1C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:var(--ink-2);font-size:15px;margin:11px auto 0;max-width:46ch}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hp{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 18px;box-shadow:0 10px 20px -16px rgba(var(--sh),.8)}
+.hp .hpn{font-family:'Baloo Thai 2',sans-serif;font-weight:800;font-size:19px;color:var(--sc,var(--accent-2));font-variant-numeric:tabular-nums;line-height:1}
+.hp .hpl{font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:12.5px;color:var(--ink-2)}
+.hp.a{--sc:var(--accent-2)}.hp.y{--sc:var(--good)}.hp.n{--sc:var(--bad)}
 
 /* cat-bao mascot */
 .cat{position:relative;width:74px;height:66px;flex:none;animation:bob 3.6s ease-in-out infinite}
@@ -67,17 +87,33 @@ body.leader .leader-btn{background:var(--accent);border-color:transparent;color:
 .cat .wh.c{right:-8px;top:40px;transform:rotate(-7deg)}.cat .wh.d{right:-9px;top:45px;transform:rotate(6deg)}
 
 /* card */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:22px;box-shadow:0 18px 40px -26px rgba(var(--sh),.6)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:22px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(var(--sh),.6)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),#F7C56B,var(--good))}
 .card > h2{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:19px;margin:0 0 4px;color:var(--ink)}
 .card .cap{color:var(--muted);font-size:13px;margin:0 0 16px}
 .field{margin-bottom:15px}
 .field:last-of-type{margin-bottom:0}
 .field label{display:block;font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:13.5px;color:var(--ink-2);margin-bottom:7px}
 .field label .opt{color:var(--muted);font-weight:500;font-size:12px}
+.field label .req{color:var(--bad);font-weight:800}
 input,select{width:100%;background:var(--bg);border:1.5px solid var(--line-2);color:var(--ink);font-family:'IBM Plex Sans Thai',sans-serif;font-size:15.5px;padding:13px 14px;border-radius:13px;transition:.15s}
 input::placeholder{color:var(--muted)}
 select{appearance:none;cursor:pointer;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A69C8C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
 input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+/* input group (leading icon) */
+.ig{position:relative}
+.ig-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);display:grid;place-items:center;pointer-events:none}
+.ig-ic svg{width:18px;height:18px}
+.ig input{padding-left:42px}
+.ig:focus-within .ig-ic{color:var(--accent-2)}
+/* chip selector (class picker) */
+.chipsel{display:flex;flex-wrap:wrap;gap:8px}
+.chipsel button{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line-2);background:var(--bg);color:var(--ink-2);cursor:pointer;
+  font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:13.5px;padding:8px 13px;border-radius:99px;transition:.15s}
+.chipsel button .cdot{width:9px;height:9px;border-radius:50%;background:var(--cc,var(--accent));transition:.15s}
+.chipsel button:hover{border-color:var(--cc,var(--accent))}
+.chipsel button.on{color:#fff;border-color:transparent;background:var(--cc,var(--accent));box-shadow:0 8px 16px -8px var(--cc,var(--accent))}
+.chipsel button.on .cdot{background:#fff}
 .seg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg2 button{border:1.5px solid var(--line-2);background:var(--bg);color:var(--ink-2);cursor:pointer;font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:15.5px;padding:13px;border-radius:13px;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
 .seg2 button .dot{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.4}
@@ -93,19 +129,60 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 .roster-head{display:flex;align-items:baseline;gap:9px;margin:28px 4px 12px}
 .roster-head h2{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:20px;margin:0}
 .roster-head .n{color:var(--muted);font-size:14px}
-.lead-stats{display:none;gap:8px;flex-wrap:wrap;margin:0 2px 14px}
-body.leader .lead-stats{display:flex}
-.lead-stats .s{font-family:'Baloo Thai 2',sans-serif;font-size:13px;font-weight:600;padding:6px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
-.lead-stats .s b{color:var(--accent-2)}
-.lead-stats .s.g b{color:var(--good)}.lead-stats .s.r b{color:var(--bad)}
+.dc-summary{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+body.leader .dc-summary{display:none}
+.dc-summary .p{display:inline-flex;align-items:center;gap:7px;font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:13px;padding:7px 14px;border-radius:99px}
+.dc-summary .p i{width:8px;height:8px;border-radius:50%}
+.dc-summary .p b{font-size:15px}
+.dc-summary .p.y{color:var(--good);background:var(--good-soft)}.dc-summary .p.y i{background:var(--good)}
+.dc-summary .p.n{color:var(--bad);background:var(--bad-soft)}.dc-summary .p.n i{background:var(--bad)}
+/* bento grid stats */
+.lead-stats{display:none;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+body.leader .lead-stats{display:grid}
+.stat{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;overflow:hidden;
+  box-shadow:0 10px 24px -20px rgba(var(--sh),.7)}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc,var(--accent));opacity:.85}
+.stat .num{font-family:'Baloo Thai 2',sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--sc,var(--accent-2));font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat .lab{font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:11.5px;color:var(--ink-2);margin-top:4px;line-height:1.2}
+.stat.c-all{--sc:var(--accent-2)}.stat.c-here{--sc:var(--good)}.stat.c-yes{--sc:#2E86D8}.stat.c-no{--sc:var(--bad)}
+.stat.c-all{grid-column:1/-1;display:block;background:linear-gradient(100deg,var(--accent-soft),var(--card) 70%)}
+.stat.c-all .num{font-size:42px}
+.stat.c-all .lab{margin-top:0;font-size:15px;font-weight:700;color:var(--ink)}
+.filter-hint{display:none;font-family:'Baloo Thai 2',sans-serif;font-size:12.5px;color:var(--ink-2);margin:0 2px 12px;align-items:center;gap:8px}
+body.leader .filter-hint.show{display:flex}
+.filter-hint button{border:0;background:var(--accent-soft);color:var(--accent-2);font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:12px;padding:4px 11px;border-radius:99px;cursor:pointer}
+.filter-hint button:hover{background:var(--accent);color:#fff}
 .list{display:flex;flex-direction:column;gap:10px}
+/* grouped roster sections */
+#rows{gap:20px}
+.rsec{display:flex;flex-direction:column;gap:10px}
+.rsec-h{display:flex;align-items:center;gap:8px;font-family:'Baloo Thai 2',sans-serif;font-weight:800;font-size:15px;color:var(--ink);margin:0 2px 2px}
+.rsec-h .rdot{width:11px;height:11px;border-radius:50%;flex:none}
+.rsec-h.y .rdot{background:var(--good)}.rsec-h.y b{color:var(--good)}
+.rsec-h.n .rdot{background:var(--bad)}.rsec-h.n b{color:var(--bad)}
+.rsec-h b{font-weight:800}
+.rsec-empty{color:var(--muted);font-size:13.5px;padding:14px;background:var(--card);border:1px dashed var(--line-2);border-radius:14px;text-align:center}
+/* emphasize reason in the "เข้าไม่ได้" section */
+.rsec-h.n ~ .entry .reason{color:var(--bad);font-weight:600}
 .entry{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:13px;box-shadow:0 10px 24px -20px rgba(var(--sh),.7);animation:pop .3s cubic-bezier(.34,1.5,.4,1) both}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
 .entry.here{border-color:var(--good);background:linear-gradient(180deg,var(--good-soft),var(--card))}
-.e-no{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:14px;color:var(--muted);width:22px;text-align:center;flex:none;font-variant-numeric:tabular-nums}
+.e-no{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:14px;color:var(--muted);width:20px;text-align:center;flex:none;font-variant-numeric:tabular-nums}
 .e-body{flex:1;min-width:0}
 .e-name{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:16.5px;color:var(--ink);line-height:1.25;overflow-wrap:anywhere}
-.e-name .job{font-weight:600;font-size:13px;color:var(--accent-2);margin-left:7px}
+/* avatar (initial circle, colored by class) */
+.ava{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:'Baloo Thai 2',sans-serif;font-weight:800;font-size:17px;
+  background:var(--ac,var(--accent-soft));color:#fff;box-shadow:inset 0 -3px 6px rgba(0,0,0,.12),0 3px 8px -3px rgba(0,0,0,.3);text-transform:uppercase}
+/* chip/pill for class */
+.jchip{display:inline-flex;align-items:center;gap:6px;font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px;
+  color:var(--jc,var(--accent-2));background:color-mix(in srgb,var(--jc,var(--accent)) 14%,transparent)}
+.jchip i{width:6px;height:6px;border-radius:2px;background:var(--jc,var(--accent-2))}
+/* avatar group (overlapping) */
+.ava-group{display:flex;align-items:center;margin-left:2px}
+.ava-group .ava{width:26px;height:26px;font-size:12px;margin-left:-9px;border:2px solid var(--card)}
+.ava-group .ava:first-child{margin-left:0}
+.ava-group .more{width:26px;height:26px;border-radius:50%;margin-left:-9px;border:2px solid var(--card);background:var(--line-2);color:var(--ink-2);
+  display:grid;place-items:center;font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:11px}
 .e-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px}
 .dc{display:inline-flex;align-items:center;gap:6px;font-family:'Baloo Thai 2',sans-serif;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px}
 .dc i{width:6px;height:6px;border-radius:50%}
@@ -113,6 +190,63 @@ body.leader .lead-stats{display:flex}
 .dc.no{color:var(--bad);background:var(--bad-soft)}.dc.no i{background:var(--bad)}
 .reason{color:var(--ink-2);font-size:13px}
 .reason::before{content:"“"}.reason::after{content:"”"}
+.pw{display:inline-flex;align-items:center;gap:5px;font-family:'Baloo Thai 2',sans-serif;font-size:12.5px;font-weight:700;color:#B7770C;background:#FBEFCF;padding:3px 10px;border-radius:99px}
+@media(prefers-color-scheme:dark){.pw{color:#F0C868;background:#3A2E12}}
+.pw svg{width:12px;height:12px}
+
+/* view tabs (leader) */
+.view-tabs{display:none}
+
+/* by-class breakdown */
+.byclass{display:none;flex-direction:column;gap:11px}
+.clg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 24px -20px rgba(var(--sh),.7)}
+.clg-h{display:flex;align-items:center;gap:9px;margin-bottom:11px;cursor:pointer;user-select:none}
+.clg-h .cd{width:12px;height:12px;border-radius:4px;flex:none}
+.clg-h b{font-family:'Baloo Thai 2',sans-serif;font-weight:800;font-size:17px}
+.clg-h .cnt{margin-left:auto;font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:13px;color:var(--muted)}
+.clg-h .chev{transition:transform .2s;color:var(--muted);display:grid;place-items:center}
+.clg-h .chev svg{width:16px;height:16px}
+.clg.open .clg-h .chev{transform:rotate(180deg)}
+.clg-members{display:none;flex-direction:column;gap:7px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.clg.open .clg-members{display:flex}
+.clm{display:flex;align-items:center;gap:9px;font-size:14px}
+.clm .cm-no{font-family:'Baloo Thai 2',sans-serif;font-weight:700;color:var(--muted);width:20px;text-align:center;flex:none;font-size:12.5px}
+.clm .cm-nm{font-family:'Baloo Thai 2',sans-serif;font-weight:700;color:var(--ink);flex:1;min-width:0;overflow-wrap:anywhere}
+.clm .cm-dc{width:8px;height:8px;border-radius:50%;flex:none}
+.clm .cm-dc.y{background:var(--good)}.clm .cm-dc.n{background:var(--bad)}
+.clm .cm-pw{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:12.5px;color:#B7770C;flex:none;font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){.clm .cm-pw{color:#F0C868}}
+.clm{padding:5px 8px;border-radius:10px;transition:.15s}
+.clm .ava{width:30px;height:30px;font-size:13px}
+.clm.here{background:var(--good-soft)}
+.clm.here .cm-nm{color:var(--good)}
+.clm .switch{width:44px;height:26px}
+.clm .slider::before{height:20px;width:20px}
+.clm .switch input:checked + .slider::before{transform:translateX(18px)}
+.clm .del{padding:3px}.clm .del svg{width:16px;height:16px}
+.clg-h .cnt b{color:var(--good)}
+.clg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.clg-cell{background:var(--bg);border-radius:11px;padding:9px 11px}
+.clg-cell .cn{font-family:'Baloo Thai 2',sans-serif;font-weight:800;font-size:18px;line-height:1;font-variant-numeric:tabular-nums}
+.clg-cell .cl{font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:11px;color:var(--ink-2);margin-top:3px}
+.clg-cell.t .cn{color:var(--accent-2)}.clg-cell.y .cn{color:var(--good)}.clg-cell.n .cn{color:var(--bad)}.clg-cell.w .cn{color:#C1850A}.clg-cell.p .cn{color:#B7770C;font-size:15px}
+@media(prefers-color-scheme:dark){.clg-cell.p .cn,.clg-cell.w .cn{color:#F0C868}}
+/* "เข้าไม่ได้" section */
+.clg.cj{border-color:rgba(226,96,95,.4)}
+.cj-h{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.cj-h .cd{width:12px;height:12px;border-radius:4px;flex:none}
+.cj-h b{font-family:'Baloo Thai 2',sans-serif;font-weight:800;font-size:16px}
+.cj-h .cnt{margin-left:auto;font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:13px;color:var(--muted)}
+.cj-h .cnt b{color:var(--bad)}
+.cj-list{display:flex;flex-direction:column;gap:8px}
+.cj-row{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:12px;background:var(--bad-soft)}
+.cj-row .ava{width:34px;height:34px;font-size:14px}
+.cj-body{flex:1;min-width:0}
+.cj-name{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.cj-name .cj-job{font-size:12px;font-weight:600}
+.cj-reason{font-size:13px;color:var(--bad);font-weight:600;margin-top:1px;overflow-wrap:anywhere}
+.cj-row .del{flex:none}
+@media(max-width:560px){.clg-grid{grid-template-columns:repeat(2,1fr)}}
 .tag-here{display:inline-flex;align-items:center;gap:5px;font-family:'Baloo Thai 2',sans-serif;font-size:12px;font-weight:700;color:var(--good);background:var(--good-soft);padding:3px 10px;border-radius:99px}
 .e-admin{display:none;align-items:center;gap:10px;flex:none}
 body.leader .e-admin{display:flex}
@@ -134,6 +268,8 @@ body.leader .admin-bar{display:flex}
 .ghost{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line-2);color:var(--ink-2);font-family:'Baloo Thai 2',sans-serif;font-weight:600;font-size:13px;padding:9px 14px;border-radius:11px;cursor:pointer;transition:.15s}
 .ghost svg{width:15px;height:15px}
 .ghost:hover{border-color:var(--accent);color:var(--accent-2)}
+.ghost.danger{color:var(--bad)}
+.ghost.danger:hover{border-color:var(--bad);color:#fff;background:var(--bad)}
 .status{font-size:12.5px;color:var(--muted);margin-left:auto}
 .member-note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:20px}
 body.leader .member-note{display:none}
@@ -143,11 +279,46 @@ body.leader .member-note{display:none}
   padding:11px 18px;border-radius:99px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);text-align:center}
 .toast.err{background:#B23B39;color:#fff}
 .toast[hidden]{display:none}
+
+/* ===== extra polish ===== */
+/* soft decorative blobs */
+.decor{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.decor span{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5}
+.decor .b1{width:280px;height:280px;left:-80px;top:60px;background:rgba(240,144,74,.35)}
+.decor .b2{width:240px;height:240px;right:-70px;top:220px;background:rgba(120,180,120,.28)}
+.decor .b3{width:220px;height:220px;left:30%;bottom:-80px;background:rgba(240,168,96,.26)}
+@media(prefers-color-scheme:dark){.decor span{opacity:.22}}
+
+/* attendance progress meter */
+.prog{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
+.prog span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--good),#63DB95);transition:width .6s cubic-bezier(.34,1.4,.4,1)}
+.stat.c-all .c-all-top{display:flex;align-items:baseline;gap:12px}
+.stat.c-all .prog{margin-top:11px}
+.stat.c-all .prog-lab{font-family:'Baloo Thai 2',sans-serif;font-weight:700;font-size:12px;color:var(--good);margin-top:6px}
+.clg .clg-prog{margin-top:11px}
+
+/* hover lift + shine */
+.entry{transition:transform .16s,box-shadow .16s,border-color .16s}
+.entry:hover{transform:translateY(-2px);box-shadow:0 16px 30px -20px rgba(var(--sh),.9)}
+.clg{transition:box-shadow .16s}
+.clg-h:hover b{filter:brightness(1.08)}
+.stat{transition:transform .16s,box-shadow .16s}
+.stat:hover{transform:translateY(-2px)}
+.submit{position:relative;overflow:hidden}
+.submit::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;transform:skewX(-18deg);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transition:left .55s ease}
+.submit:hover::after{left:130%}
+.leader-btn,.chipsel button,.seg2 button,.switch,.del,.ghost{transition:.15s}
+@media(prefers-reduced-motion:reduce){.prog span,.submit::after,.entry,.stat{transition:none}}
 </style>
+
+<div class="decor" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<button class="leader-btn" id="leader"><span id="leader-ic">🔑</span><span id="leader-tx">หัวกิล</span></button>
 
 <div class="app">
 
-  <div class="top">
+  <header class="hero">
     <div class="cat" aria-hidden="true">
       <span class="ear l"></span><span class="ear r"></span>
       <span class="ein l"></span><span class="ein r"></span>
@@ -158,26 +329,35 @@ body.leader .member-note{display:none}
         <span class="nose"></span>
       </span>
     </div>
-    <div class="brand">
-      <p class="kick">War of Emperium</p>
-      <h1>แมวเปา</h1>
-      <p class="tagline">ลงชื่อเข้าวอ — พิมพ์ชื่อ เลือกสาย แล้วบอกว่าเข้า Discord ได้ไหม</p>
-    </div>
-    <button class="leader-btn" id="leader"><span id="leader-ic">🔑</span><span id="leader-tx">หัวกิล</span></button>
-  </div>
+    <p class="kick">War of Emperium</p>
+    <h1>ลงชื่อเข้าวอ กิลแมวเปา</h1>
+    <div class="hero-stats" id="hero-stats"></div>
+  </header>
 
+  <div class="layout">
+  <div class="col-left">
   <section class="card">
     <h2>ลงชื่อของคุณ</h2>
-    <p class="cap">กรอกให้ครบแล้วกดลงชื่อ — ทุกคนเห็นรายชื่อชุดเดียวกัน</p>
 
     <div class="field">
       <label for="f-name">ชื่อในเกม</label>
-      <input id="f-name" maxlength="30" placeholder="ชื่อตัวละครของคุณ" autocomplete="off">
+      <div class="ig">
+        <span class="ig-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <input id="f-name" maxlength="30" placeholder="ชื่อตัวละครของคุณ" autocomplete="off">
+      </div>
     </div>
 
     <div class="field">
-      <label for="f-job">สาย</label>
-      <select id="f-job"></select>
+      <label>สาย</label>
+      <div class="chipsel" id="f-job"></div>
+    </div>
+
+    <div class="field">
+      <label for="f-power">ค่าพลัง <span class="req">*</span></label>
+      <div class="ig">
+        <span class="ig-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <input id="f-power" inputmode="numeric" maxlength="12" placeholder="เช่น 250000" autocomplete="off">
+      </div>
     </div>
 
     <div class="field">
@@ -189,28 +369,36 @@ body.leader .member-note{display:none}
     </div>
 
     <div class="field" id="reason-field" hidden>
-      <label for="f-reason">เพราะอะไรถึงเข้าไม่ได้?</label>
+      <label for="f-reason">เพราะอะไรถึงเข้าไม่ได้? <span class="req">*</span></label>
       <input id="f-reason" maxlength="80" placeholder="เช่น ติดงาน / เน็ตพัง / มาสายครึ่งชม." autocomplete="off">
     </div>
 
     <button class="submit" id="add">ลงชื่อเข้าวอ</button>
   </section>
+  <p class="member-note">การเช็คชื่อ / จัดการรายชื่อ ทำได้เฉพาะหัวกิล</p>
+  <p class="localnote" id="localnote" hidden>⚠️ โหมดทดลอง: ยังไม่ได้ใส่ Firebase config — รายชื่อเก็บแค่ในเครื่องนี้ ยังไม่แชร์กับคนอื่น</p>
+  </div>
 
+  <div class="col-right">
   <div class="roster-head">
     <h2>รายชื่อ</h2>
     <span class="n" id="rn">0 คน</span>
   </div>
   <div class="lead-stats" id="stats"></div>
+  <div class="view-tabs" id="view-tabs">
+    <button data-view="list" class="on">รายชื่อ</button>
+    <button data-view="class">ตามสาย</button>
+  </div>
+  <div class="filter-hint" id="filter-hint"></div>
   <div class="list" id="rows"></div>
+  <div class="byclass" id="byclass"></div>
 
   <div class="admin-bar">
-    <button class="ghost" id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>ซิงก์</button>
-    <button class="ghost" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>คัดรายชื่อ</button>
-    <button class="ghost" id="wipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>ล้างทั้งหมด</button>
+    <button class="ghost danger" id="wipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>ล้างทั้งหมด</button>
     <span class="status" id="status"></span>
   </div>
-  <p class="member-note">การเช็คชื่อ / จัดการรายชื่อ ทำได้เฉพาะหัวกิล</p>
-  <p class="localnote" id="localnote" hidden>⚠️ โหมดทดลอง: ยังไม่ได้ใส่ Firebase config — รายชื่อเก็บแค่ในเครื่องนี้ ยังไม่แชร์กับคนอื่น</p>
+  </div>
+  </div>
 
 </div>
 
@@ -234,7 +422,16 @@ const isLeader = () => localStorage.getItem('catbao_leader') === '1';
 
 let people = [];
 
-JOBS.forEach(j => g('f-job').add(new Option(j, j)));
+// สร้างชิปเลือกสาย (chip group) พร้อมสีประจำสาย
+g('f-job').innerHTML = JOBS.map((j,i) =>
+  '<button type="button" data-v="'+j+'" style="--cc:'+JCOLOR[j]+'"'+(i===0?' class="on"':'')+'><span class="cdot"></span>'+j+'</button>'
+).join('');
+g('f-job').dataset.val = JOBS[0];
+g('f-job').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  g('f-job').dataset.val = b.dataset.v;
+  g('f-job').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+});
 
 g('f-dc').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
@@ -301,72 +498,179 @@ if(useFirebase){
 }
 
 /* ---------- render ---------- */
+let filter = 'all';  // all | here | yes | no
+let view = 'list';   // list | class (หัวกิลเท่านั้น)
+const fmt = n => Number(n||0).toLocaleString('en-US');
+const CHK = '<span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
+const FLABEL = {all:'ทั้งหมด', here:'มาแล้ว', yes:'Discord เข้าได้', no:'Discord เข้าไม่ได้'};
+function passFilter(p){
+  return filter==='here' ? p.here : filter==='yes' ? p.dc==='yes' : filter==='no' ? p.dc!=='yes' : true;
+}
+const clOpen = new Set();
+const CHEV = '<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
+const initial = s => (String(s||'').trim()[0] || '?');
+const avatar = p => '<span class="ava" style="--ac:'+(JCOLOR[p.job]||'#F0904A')+'">'+esc(initial(p.name))+'</span>';
+const jchip  = job => '<span class="jchip" style="--jc:'+(JCOLOR[job]||'#E2762F')+'"><i></i>'+esc(job)+'</span>';
+function avaGroup(mem){
+  const show = mem.slice(0,5);
+  let h = '<div class="ava-group">'+show.map(avatar).join('');
+  if(mem.length>5) h += '<span class="more">+'+(mem.length-5)+'</span>';
+  return h+'</div>';
+}
+function renderByClass(){
+  const box = g('byclass');
+  let html = '';
+  // ---- คนเข้า Discord ได้ = แยกตามสาย (เช็คชื่อได้) ----
+  JOBS.forEach(job => {
+    const mem = people.filter(p => p.job === job && p.dc === 'yes');
+    if(!mem.length) return;
+    const col = JCOLOR[job];
+    const total = mem.reduce((s,p)=>s+(p.power||0), 0);
+    const hereN = mem.filter(p=>p.here).length;
+    const notYet = mem.length - hereN;
+    const open = clOpen.has(job);
+    const members = mem.map(p =>
+      '<div class="clm'+(p.here?' here':'')+'">'+avatar(p)+
+      '<span class="cm-nm">'+esc(p.name)+'</span>'+
+      (p.power ? '<span class="cm-pw">⚡ '+fmt(p.power)+'</span>' : '')+
+      '<label class="switch"><input type="checkbox" data-id="'+p.id+'"'+(p.here?' checked':'')+' aria-label="เช็คชื่อ '+esc(p.name)+'"><span class="slider"></span></label>'+
+      '<button class="del" data-id="'+p.id+'" aria-label="ลบ '+esc(p.name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'+
+      '</div>').join('');
+    html += '<div class="clg'+(open?' open':'')+'" data-job="'+job+'">'+
+      '<div class="clg-h"><span class="cd" style="background:'+col+'"></span><b style="color:'+col+'">'+job+'</b>'+avaGroup(mem)+'<span class="cnt">มาแล้ว <b>'+hereN+'</b>/'+mem.length+'</span>'+CHEV+'</div>'+
+      '<div class="clg-grid">'+
+        '<div class="clg-cell t"><div class="cn">'+mem.length+'</div><div class="cl">จำนวนคน</div></div>'+
+        '<div class="clg-cell y"><div class="cn">'+hereN+'</div><div class="cl">มาแล้ว</div></div>'+
+        '<div class="clg-cell w"><div class="cn">'+notYet+'</div><div class="cl">ยังไม่มา</div></div>'+
+        '<div class="clg-cell p"><div class="cn">'+fmt(total)+'</div><div class="cl">พลังรวม</div></div>'+
+      '</div>'+
+      '<div class="prog clg-prog"><span style="width:'+(mem.length?Math.round(hereN/mem.length*100):0)+'%"></span></div>'+
+      '<div class="clg-members">'+members+'</div>'+
+    '</div>';
+  });
+  // ---- คนเข้า Discord ไม่ได้ = ช่องแยก โชว์เหตุผล ไม่มีเช็คชื่อ ----
+  const cant = people.filter(p => p.dc !== 'yes');
+  if(cant.length){
+    const rows = cant.map(p =>
+      '<div class="cj-row">'+avatar(p)+
+      '<div class="cj-body"><div class="cj-name">'+esc(p.name)+' <span class="cj-job" style="color:'+(JCOLOR[p.job]||'#999')+'">'+esc(p.job)+'</span>'+(p.power?' · ⚡'+fmt(p.power):'')+'</div>'+
+      '<div class="cj-reason">'+(p.reason ? esc(p.reason) : '— ไม่ได้บอกเหตุผล —')+'</div></div>'+
+      '<button class="del" data-id="'+p.id+'" aria-label="ลบ '+esc(p.name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'+
+      '</div>').join('');
+    html += '<div class="clg cj">'+
+      '<div class="cj-h"><span class="cd" style="background:var(--bad)"></span><b style="color:var(--bad)">เข้า Discord ไม่ได้</b><span class="cnt"><b>'+cant.length+'</b> คน</span></div>'+
+      '<div class="cj-list">'+rows+'</div>'+
+    '</div>';
+  }
+  box.innerHTML = html || '<div class="empty"><b>ยังไม่มีใครลงชื่อ</b>ลงชื่อก่อนแล้วค่อยดูตามสาย</div>';
+}
 function render(){
   const list = people;
   g('rn').textContent = list.length + ' คน';
   const here = list.filter(p=>p.here).length;
   const yes  = list.filter(p=>p.dc==='yes').length;
   const no   = list.filter(p=>p.dc!=='yes').length;
-  g('stats').innerHTML =
-    '<span class="s">มาแล้ว <b>'+here+'/'+list.length+'</b></span>'+
-    '<span class="s g">Discord เข้าได้ <b>'+yes+'</b></span>'+
-    '<span class="s r">เข้าไม่ได้ <b>'+no+'</b></span>';
+  g('hero-stats').innerHTML =
+    '<span class="hp a"><span class="hpn">'+list.length+'</span><span class="hpl">คนลงชื่อ</span></span>'+
+    '<span class="hp y"><span class="hpn">'+yes+'</span><span class="hpl">เข้า Discord ได้</span></span>'+
+    '<span class="hp n"><span class="hpn">'+no+'</span><span class="hpl">เข้าไม่ได้</span></span>';
+  const card = (cls,num,lab)=>'<div class="stat '+cls+'"><div class="num">'+num+'</div><div class="lab">'+lab+'</div></div>';
+  const pct = yes ? Math.round(here/yes*100) : 0;
+  const hero = '<div class="stat c-all">'+
+    '<div class="c-all-top"><div class="num">'+list.length+'</div><div class="lab">คนลงชื่อทั้งหมด</div></div>'+
+    '<div class="prog"><span style="width:'+pct+'%"></span></div>'+
+    '<div class="prog-lab">เช็คชื่อมาแล้ว '+here+'/'+yes+' คน (เฉพาะคนเข้า Discord ได้)</div>'+
+  '</div>';
+  g('stats').innerHTML = hero +
+    card('c-here',here,'มาแล้ว')+
+    card('c-yes',yes,'Discord เข้าได้')+
+    card('c-no',no,'Discord เข้าไม่ได้');
+
+  // หัวกิล = ดูตามสาย (เช็คชื่อในสาย) · คนทั่วไป = ดูรายชื่อรวม
+  const byClass = isLeader();
+  g('byclass').style.display = byClass ? 'flex' : 'none';
+  g('rows').style.display = byClass ? 'none' : 'flex';
+  if(byClass){ renderByClass(); return; }
 
   const rows = g('rows');
   if(!list.length){ rows.innerHTML = '<div class="empty"><b>ยังไม่มีใครลงชื่อ</b>เป็นคนแรกของกิลแมวเปาเลย!</div>'; return; }
-  rows.innerHTML = list.map((p,i) => {
-    const col = JCOLOR[p.job] || 'var(--accent-2)';
+
+  const entryHTML = (p,i,showDc) => {
     const reason = p.reason ? '<span class="reason">'+esc(p.reason)+'</span>' : '';
     const hereTag = p.here ? '<span class="tag-here">✓ มาแล้ว</span>' : '';
-    const admin =
-      '<div class="e-admin"><label class="switch"><input type="checkbox" data-id="'+p.id+'"'+(p.here?' checked':'')+' aria-label="เช็คชื่อ '+esc(p.name)+'"><span class="slider"></span></label>'+
-      '<button class="del" data-id="'+p.id+'" aria-label="ลบ '+esc(p.name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>';
+    const pw = p.power ? '<span class="pw"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>'+fmt(p.power)+'</span>' : '';
+    const dc = showDc ? '<span class="dc '+dcCls(p.dc)+'"><i></i>'+dcLabel(p.dc)+'</span>' : '';
     return '<div class="entry'+(p.here?' here':'')+'">'+
-      '<span class="e-no">'+(i+1)+'</span>'+
-      '<div class="e-body"><div class="e-name">'+esc(p.name)+'<span class="job" style="color:'+col+'">'+esc(p.job)+'</span></div>'+
-      '<div class="e-sub"><span class="dc '+dcCls(p.dc)+'"><i></i>'+dcLabel(p.dc)+'</span>'+reason+hereTag+'</div></div>'+
-      admin+'</div>';
-  }).join('');
+      '<span class="e-no">'+(i+1)+'</span>'+ avatar(p) +
+      '<div class="e-body"><div class="e-name">'+esc(p.name)+'</div>'+
+      '<div class="e-sub">'+jchip(p.job)+dc+pw+reason+hereTag+'</div></div>'+
+      '</div>';
+  };
+  const yesList = list.filter(p => p.dc==='yes');
+  const noList  = list.filter(p => p.dc!=='yes');
+  const section = (cls,label,arr,emptyMsg) =>
+    '<div class="rsec"><div class="rsec-h '+cls+'"><span class="rdot"></span>'+label+' <b>'+arr.length+'</b> คน</div>'+
+    (arr.length ? arr.map((p,i)=>entryHTML(p,i,false)).join('') : '<div class="rsec-empty">'+emptyMsg+'</div>')+'</div>';
+  rows.innerHTML =
+    section('y','เข้า Discord ได้', yesList, 'ยังไม่มีใครในกลุ่มนี้') +
+    section('n','เข้าไม่ได้ — ดูเหตุผล', noList, 'ไม่มีใครติดปัญหา 🎉');
 }
 
 /* ---------- sign up (everyone) ---------- */
 g('add').onclick = async () => {
   const name = g('f-name').value.trim();
   if(!name){ say('ใส่ชื่อในเกมก่อนนะ'); g('f-name').focus(); return; }
+  const power = parseInt(g('f-power').value.replace(/\D/g,''), 10) || 0;
+  if(!power){ say('ใส่ค่าพลังด้วยนะ จะได้รู้ว่าเท่าไร', true); g('f-power').focus(); return; }
+  const dc = g('f-dc').dataset.val;
+  const reason = g('f-reason').value.trim();
+  if(dc === 'no' && !reason){ say('บอกเหตุผลด้วยนะว่าเข้า Discord ไม่ได้เพราะอะไร', true); g('f-reason').focus(); return; }
   g('add').disabled = true;
   try{
-    await db.add({ name, job:g('f-job').value, dc:g('f-dc').dataset.val, reason:g('f-reason').value.trim(), here:false });
-    g('f-name').value = ''; g('f-reason').value = '';
+    await db.add({ name, job:g('f-job').dataset.val, power, dc, reason, here:false });
+    g('f-name').value = ''; g('f-power').value = ''; g('f-reason').value = '';
     say('ลงชื่อเรียบร้อย 🐱');
   }catch(e){ console.error(e); say('บันทึกไม่สำเร็จ: ' + (e.code||e.message), true); }
   g('add').disabled = false; g('f-name').focus();
 };
 g('f-name').addEventListener('keydown', e => { if(e.key==='Enter'){ if(g('reason-field').hidden) g('add').click(); else g('f-reason').focus(); } });
+g('f-power').addEventListener('input', () => { g('f-power').value = g('f-power').value.replace(/\D/g,''); });
+g('f-power').addEventListener('keydown', e => { if(e.key==='Enter'){ if(g('reason-field').hidden) g('add').click(); else g('f-reason').focus(); } });
 g('f-reason').addEventListener('keydown', e => { if(e.key==='Enter') g('add').click(); });
 
-/* ---------- leader-only ---------- */
-g('rows').onchange = async e => {
+/* ---------- expand/collapse สาย ---------- */
+g('byclass').onclick = async e => {
+  // ลบคนในสาย
+  const del = e.target.closest('.del');
+  if(del){
+    if(!isLeader()) return;
+    const p = people.find(x => x.id === del.dataset.id);
+    if(!p || !confirm('ลบชื่อ ' + p.name + ' ออกจากรายชื่อ?')) return;
+    try{ await db.remove(del.dataset.id); }catch(err){ say('ลบไม่สำเร็จ'); }
+    return;
+  }
+  // เปิด/ปิดรายชื่อในสาย
+  const h = e.target.closest('.clg-h'); if(!h) return;
+  const job = h.closest('.clg').dataset.job;
+  if(clOpen.has(job)) clOpen.delete(job); else clOpen.add(job);
+  h.closest('.clg').classList.toggle('open');
+};
+g('byclass').onchange = async e => {
   if(!isLeader()) return;
   const c = e.target.closest('input[type=checkbox]'); if(!c) return;
   try{ await db.update(c.dataset.id, { here: c.checked }); }catch(err){ say('อัปเดตไม่สำเร็จ'); }
 };
-g('rows').onclick = async e => {
-  if(!isLeader()) return;
-  const b = e.target.closest('.del'); if(!b) return;
-  const p = people.find(x => x.id === b.dataset.id);
-  if(!p || !confirm('ลบชื่อ ' + p.name + ' ออกจากรายชื่อ?')) return;
-  try{ await db.remove(b.dataset.id); }catch(err){ say('ลบไม่สำเร็จ'); }
-};
-g('refresh').onclick = () => { render(); say(useFirebase ? 'ซิงก์ real-time อัตโนมัติอยู่แล้ว ✓' : 'รายชื่อล่าสุดแล้ว'); };
 g('wipe').onclick = async () => {
-  if(!confirm('ล้างรายชื่อทั้งหมด? ทุกคนจะเห็นรายชื่อว่าง')) return;
-  try{ await db.clear(); say('ล้างรายชื่อแล้ว'); }catch(e){ say('ล้างไม่สำเร็จ'); }
-};
-g('copy').onclick = async () => {
-  let out = 'กิลแมวเปา — ลงชื่อเข้าวอ\nรวม ' + people.length + ' คน\n\n';
-  people.forEach((p,i) => { out += (i+1)+'. '+p.name+' ['+p.job+'] · DC:'+dcLabel(p.dc)+(p.reason?' ('+p.reason+')':'')+(p.here?' · มาแล้ว':'')+'\n'; });
-  try{ await navigator.clipboard.writeText(out); say('คัดลอกรายชื่อแล้ว วางในแชทได้เลย'); }
-  catch(e){ say('คัดลอกไม่ได้ ลองเลือกข้อความเองนะ'); }
+  if(!people.length){ say('ยังไม่มีรายชื่อให้ล้าง'); return; }
+  if(!confirm('ล้างรายชื่อทั้งหมด ' + people.length + ' คน? ทุกคนจะเห็นรายชื่อว่าง\n(กด OK แล้วต้องยืนยันรหัสหัวกิลอีกครั้ง)')) return;
+  let pin = '';
+  try{ pin = await db.getPin(); }catch(e){}
+  if(pin){
+    const p = prompt('ยืนยันรหัสหัวกิลเพื่อล้างรายชื่อทั้งหมด');
+    if(p === null) return;
+    if(p.trim() !== pin){ alert('รหัสไม่ถูกต้อง — ยกเลิกการล้าง'); return; }
+  }
+  try{ await db.clear(); filter='all'; say('ล้างรายชื่อแล้ว'); }catch(e){ say('ล้างไม่สำเร็จ'); }
 };
 
 /* ---------- leader login ---------- */
